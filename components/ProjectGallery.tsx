@@ -87,7 +87,7 @@ export default function ProjectGallery({
           </button>
         </div>
 
-        <div className="grid h-[min(68vh,640px)] place-items-center bg-surface p-3 sm:p-6">
+        <div className={`relative grid h-[min(68vh,640px)] place-items-center overflow-hidden bg-surface p-3 sm:p-6 ${count > 1 ? "px-14 sm:px-20" : ""}`}>
           <Image
             key={current.src}
             src={current.src}
@@ -95,19 +95,15 @@ export default function ProjectGallery({
             width={current.width}
             height={current.height}
             sizes="(min-width: 1024px) 912px, 92vw"
-            className="h-auto max-h-full w-auto max-w-full rounded-md border border-border object-contain"
+            className="h-auto max-h-[calc(min(68vh,640px)-1.5rem)] w-auto max-w-full rounded-md border border-border object-contain sm:max-h-[calc(min(68vh,640px)-3rem)]"
           />
-        </div>
-
-        <div className="flex items-center justify-between gap-4 border-t border-border px-4 py-3 sm:px-5">
-          <p className="text-sm text-muted">{current.alt}</p>
           {count > 1 && (
-            <div className="flex shrink-0 gap-1">
+            <>
               <button
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Previous screenshot"
-                className="grid size-9 place-items-center rounded-full border border-border text-muted transition-colors hover:bg-surface hover:text-text"
+                className="absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-border bg-bg text-lg text-text shadow-[0_4px_14px_-4px_rgb(0_0_0/0.35)] transition-colors hover:border-muted hover:text-accent left-2 sm:left-4"
               >
                 <span aria-hidden="true">←</span>
               </button>
@@ -115,12 +111,16 @@ export default function ProjectGallery({
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next screenshot"
-                className="grid size-9 place-items-center rounded-full border border-border text-muted transition-colors hover:bg-surface hover:text-text"
+                className="absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-border bg-bg text-lg text-text shadow-[0_4px_14px_-4px_rgb(0_0_0/0.35)] transition-colors hover:border-muted hover:text-accent right-2 sm:right-4"
               >
                 <span aria-hidden="true">→</span>
               </button>
-            </div>
+            </>
           )}
+        </div>
+
+        <div className="border-t border-border px-4 py-3 sm:px-5">
+          <p className="text-sm text-muted">{current.alt}</p>
         </div>
       </dialog>
     </>

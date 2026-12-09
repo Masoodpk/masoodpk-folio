@@ -127,7 +127,7 @@ export const projects: Project[] = [
     ],
     tags: ["Chrome Extension", "TypeScript", "Hono", "Bun", "Gemini API"],
     mark: "lines",
-    featured: true,
+    featured: false, // listed on /projects only
   },
   {
     title: "Easify",

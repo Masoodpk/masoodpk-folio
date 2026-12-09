@@ -6,17 +6,20 @@ import type { GalleryImage, Mark } from "@/data/content";
 import Thumbnail from "./Thumbnail";
 
 /**
- * A project thumbnail that opens its screenshots. The thumbnail is a button
- * that sits above the card's link, so clicking it opens the gallery instead
- * of the project. The gallery is a native <dialog>: Esc or a click outside
- * closes it, arrow keys move between images.
+ * Opens a project's screenshots. The trigger is either the thumbnail (home
+ * page cards: a button above the card's link, so it opens the gallery rather
+ * than the project) or the project title (the All projects table). The
+ * gallery is a native <dialog>: Esc or a click outside closes it, arrow keys
+ * move between images.
  */
 export default function ProjectGallery({
   title,
   image,
   mark,
   gallery,
+  trigger = "thumbnail",
 }: {
+  trigger?: "thumbnail" | "title";
   title: string;
   image?: string;
   mark?: Mark;
@@ -47,20 +50,34 @@ export default function ProjectGallery({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={open}
-        aria-label={`View ${count} screenshots of ${title}`}
-        className="relative z-10 block w-full cursor-zoom-in rounded-md"
-      >
-        <Thumbnail image={image} mark={mark} title={title} />
-        <span
-          aria-hidden="true"
-          className="label absolute right-1.5 bottom-1.5 rounded bg-text/80 px-1.5 py-0.5 tracking-normal text-bg"
+      {trigger === "title" ? (
+        <button
+          type="button"
+          onClick={open}
+          aria-label={`${title}: view ${count} screenshots`}
+          className="group cursor-zoom-in text-left font-medium hover:text-accent"
         >
-          1/{count}
-        </span>
-      </button>
+          {title}
+          <span className="label ml-2 align-[0.1em] tracking-normal text-muted group-hover:text-accent">
+            {count} screenshots
+          </span>
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={open}
+          aria-label={`View ${count} screenshots of ${title}`}
+          className="relative z-10 block w-full cursor-zoom-in rounded-md"
+        >
+          <Thumbnail image={image} mark={mark} title={title} />
+          <span
+            aria-hidden="true"
+            className="label absolute right-1.5 bottom-1.5 rounded bg-text/80 px-1.5 py-0.5 tracking-normal text-bg"
+          >
+            1/{count}
+          </span>
+        </button>
+      )}
 
       <dialog
         ref={dialogRef}

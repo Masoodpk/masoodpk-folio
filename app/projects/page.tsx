@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { projects } from "@/data/content";
 import PageShell from "@/components/PageShell";
+import ProjectGallery from "@/components/ProjectGallery";
 
 export const metadata: Metadata = {
   title: "All projects",
@@ -40,7 +41,9 @@ export default function ProjectsPage() {
               <tr key={p.title} className="border-b border-border/70 align-top transition-colors hover:bg-surface/60">
                 <td className="label py-4 pr-4 pt-[1.15rem] tabular-nums text-muted">{p.year}</td>
                 <td className="py-4 pr-4 font-medium">
-                  {href ? (
+                  {p.gallery?.length ? (
+                    <ProjectGallery trigger="title" title={p.title} gallery={p.gallery} />
+                  ) : href ? (
                     <a href={href} target="_blank" rel="noopener noreferrer" className="group hover:text-accent">
                       {p.title}
                       <span className="arrow ml-1 text-muted" aria-hidden="true">↗</span>
@@ -49,6 +52,13 @@ export default function ProjectsPage() {
                     p.title
                   )}
                   <p className="mt-1 text-sm font-normal text-muted">{p.description}</p>
+                  {p.gallery?.length && href ? (
+                    // the title opens the screenshots, so phones (no Link column) get the link here
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="group mt-2 inline-block text-sm font-normal text-muted hover:text-accent md:hidden">
+                      <span className="link">{display}</span>
+                      <span className="arrow ml-1" aria-hidden="true">↗</span>
+                    </a>
+                  ) : null}
                 </td>
                 <td className="hidden py-4 pr-4 text-sm text-muted md:table-cell">{p.madeAt ?? "—"}</td>
                 <td className="hidden py-4 pr-4 sm:table-cell">

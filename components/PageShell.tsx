@@ -11,7 +11,7 @@ export default function PageShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto min-h-screen max-w-[880px] px-6 sm:px-10">
+    <div className="mx-auto min-h-screen max-w-[1100px] px-6 sm:px-10 lg:px-12">
       <header className="rise flex items-center justify-between pt-10 pb-14 sm:pt-16">
         <Link href={back.href} className="group inline-flex items-center gap-2 text-muted hover:text-text">
           <span className="transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span>

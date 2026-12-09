@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { projects } from "@/data/content";
+import ClampedText from "@/components/ClampedText";
 import PageShell from "@/components/PageShell";
 import ProjectGallery from "@/components/ProjectGallery";
+import Thumbnail from "@/components/Thumbnail";
 
 export const metadata: Metadata = {
   title: "All projects",
@@ -41,9 +43,18 @@ export default function ProjectsPage() {
               <tr key={p.title} className="border-b border-border/70 align-top transition-colors hover:bg-surface/60">
                 <td className="label py-4 pr-4 pt-[1.15rem] tabular-nums text-muted">{p.year}</td>
                 <td className="py-4 pr-4 font-medium">
-                  {p.gallery?.length ? (
-                    <ProjectGallery trigger="title" title={p.title} gallery={p.gallery} />
-                  ) : href ? (
+                  <div className="mb-3 w-full max-w-[13rem]">
+                    {p.gallery?.length ? (
+                      <ProjectGallery title={p.title} image={p.image} mark={p.mark} gallery={p.gallery} />
+                    ) : href ? (
+                      <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="group block">
+                        <Thumbnail image={p.image} mark={p.mark} title={p.title} />
+                      </a>
+                    ) : (
+                      <Thumbnail image={p.image} mark={p.mark} title={p.title} />
+                    )}
+                  </div>
+                  {href ? (
                     <a href={href} target="_blank" rel="noopener noreferrer" className="group hover:text-accent">
                       {p.title}
                       <span className="arrow ml-1 text-muted" aria-hidden="true">↗</span>
@@ -51,14 +62,18 @@ export default function ProjectsPage() {
                   ) : (
                     p.title
                   )}
-                  <p className="mt-1 text-sm font-normal text-muted">{p.description}</p>
-                  {p.gallery?.length && href ? (
-                    // the title opens the screenshots, so phones (no Link column) get the link here
-                    <a href={href} target="_blank" rel="noopener noreferrer" className="group mt-2 inline-block text-sm font-normal text-muted hover:text-accent md:hidden">
-                      <span className="link">{display}</span>
-                      <span className="arrow ml-1" aria-hidden="true">↗</span>
-                    </a>
-                  ) : null}
+                  <ClampedText text={p.description} className="mt-1 text-sm font-normal text-muted" />
+                  {/* the Made at / Built with columns are hidden on small screens, so show them here */}
+                  <dl className="mt-4 space-y-2 text-sm font-normal md:hidden">
+                    <div className="flex gap-3">
+                      <dt className="label w-20 shrink-0 pt-0.5 text-muted">Made at</dt>
+                      <dd className="text-text/80">{p.madeAt ?? "—"}</dd>
+                    </div>
+                    <div className="flex gap-3 sm:hidden">
+                      <dt className="label w-20 shrink-0 pt-0.5 text-muted">Built with</dt>
+                      <dd className="font-mono text-xs leading-5 text-text/80">{p.tags.join(" · ")}</dd>
+                    </div>
+                  </dl>
                 </td>
                 <td className="hidden py-4 pr-4 text-sm text-muted md:table-cell">{p.madeAt ?? "—"}</td>
                 <td className="hidden py-4 pr-4 sm:table-cell">

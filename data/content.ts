@@ -151,6 +151,7 @@ export const projects: Project[] = [
     ],
     tags: ["Chrome Extension", "TypeScript", "Hono", "Bun", "Gemini API"],
     mark: "lines",
+    madeAt: "Personal project",
     featured: false, // listed on /projects only
   },
 ];

@@ -5,12 +5,12 @@ import ProjectGallery from "@/components/ProjectGallery";
 
 export const metadata: Metadata = {
   title: "All projects",
-  description: "A complete list of the projects I've worked on, newest first.",
+  description: "A complete list of the projects I've worked on.",
   alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {
-  const rows = [...projects].sort((a, b) => b.year - a.year);
+  const rows = projects; // shown in the order listed in data/content.ts
 
   return (
     <PageShell>
@@ -19,7 +19,7 @@ export default function ProjectsPage() {
       </p>
       <h1 className="mt-3 font-serif text-4xl font-medium tracking-[-0.02em] sm:text-5xl">All projects</h1>
       <p className="mt-4 max-w-xl text-muted">
-        A complete list of the projects I&apos;ve worked on, newest first.
+        A complete list of the projects I&apos;ve worked on.
       </p>
 
       <table className="mt-14 w-full border-collapse text-left">

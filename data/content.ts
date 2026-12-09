@@ -99,6 +99,30 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Easify",
+    year: 2025,
+    description:
+      "Business communication platform for bulk SMS, calling, ringless voicemail and email outreach. Built responsive dashboards and campaign-management UI, integrated with REST APIs.",
+    url: "https://easify.app/",
+    image: "/projects/easify.webp",
+    tags: ["Vue.js", "Nuxt.js", "REST APIs"],
+    mark: "dots",
+    madeAt: "IOCOD Infotech",
+    featured: true,
+  },
+  {
+    title: "Brewyourbrand",
+    year: 2024,
+    description:
+      "Live marketing website with interactive components and responsive layouts, built for performance, accessibility and cross-browser compatibility.",
+    url: "https://brewyourbrand.in/",
+    image: "/projects/brewyourbrand.webp",
+    madeAt: "Skepper Creative Agency",
+    tags: ["React.js", "HTML", "CSS"],
+    mark: "wave",
+    featured: true,
+  },
+  {
     title: "Comment AI",
     year: 2026,
     description:
@@ -128,30 +152,6 @@ export const projects: Project[] = [
     tags: ["Chrome Extension", "TypeScript", "Hono", "Bun", "Gemini API"],
     mark: "lines",
     featured: false, // listed on /projects only
-  },
-  {
-    title: "Easify",
-    year: 2025,
-    description:
-      "Business communication platform for bulk SMS, calling, ringless voicemail and email outreach. Built responsive dashboards and campaign-management UI, integrated with REST APIs.",
-    url: "https://easify.app/",
-    image: "/projects/easify.webp",
-    tags: ["Vue.js", "Nuxt.js", "REST APIs"],
-    mark: "dots",
-    madeAt: "IOCOD Infotech",
-    featured: true,
-  },
-  {
-    title: "Brewyourbrand",
-    year: 2024,
-    description:
-      "Live marketing website with interactive components and responsive layouts, built for performance, accessibility and cross-browser compatibility.",
-    url: "https://brewyourbrand.in/",
-    image: "/projects/brewyourbrand.webp",
-    madeAt: "Skepper Creative Agency",
-    tags: ["React.js", "HTML", "CSS"],
-    mark: "wave",
-    featured: true,
   },
 ];
 

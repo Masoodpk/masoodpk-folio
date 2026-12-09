@@ -79,6 +79,9 @@ export const experience: Experience[] = [
 /** Tile style for a project thumbnail when no image is given. */
 export type Mark = "lines" | "dots" | "grid" | "arcs" | "steps" | "wave";
 
+/** A screenshot in a project's gallery. width/height are the file's pixel size. */
+export type GalleryImage = { src: string; alt: string; width: number; height: number };
+
 export type Project = {
   title: string;
   year: number;
@@ -88,12 +91,44 @@ export type Project = {
   tags: string[];
   stat?: string; // e.g. "1.2k ★" or "800 users"
   image?: string; // optional path in /public, e.g. "/projects/ledger.png"
+  gallery?: GalleryImage[]; // screenshots; clicking the thumbnail opens them
   mark?: Mark;
   madeAt?: string;
   featured?: boolean; // featured projects appear on the home page
 };
 
 export const projects: Project[] = [
+  {
+    title: "Comment AI",
+    year: 2026,
+    description:
+      "Chrome extension that drafts comments and replies in comment boxes on any site: pick a tone, get three options, insert one. It reads the post's text and images, backed by a Bun + Hono API on Vercel with per-user rate limits, caching and Gemini key failover.",
+    repo: "https://github.com/Masoodpk/comment-ai-chrome-extention",
+    image: "/projects/comment-ai-thumb.webp",
+    gallery: [
+      {
+        src: "/projects/comment-ai-post.webp",
+        alt: "The Comment AI panel open over a post, with the post's image included.",
+        width: 1056,
+        height: 1489,
+      },
+      {
+        src: "/projects/comment-ai-button.webp",
+        alt: "The AI button that appears inside a comment box.",
+        width: 1096,
+        height: 120,
+      },
+      {
+        src: "/projects/comment-ai.webp",
+        alt: "The panel: pick a tone, add an angle if you like, then write comments.",
+        width: 800,
+        height: 500,
+      },
+    ],
+    tags: ["Chrome Extension", "TypeScript", "Hono", "Bun", "Gemini API"],
+    mark: "lines",
+    featured: true,
+  },
   {
     title: "Easify",
     year: 2025,

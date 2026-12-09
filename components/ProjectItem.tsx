@@ -1,5 +1,6 @@
 import type { Project } from "@/data/content";
 import Tags from "./Tags";
+import ProjectGallery from "./ProjectGallery";
 import Thumbnail from "./Thumbnail";
 
 export default function ProjectItem({ project }: { project: Project }) {
@@ -13,7 +14,11 @@ export default function ProjectItem({ project }: { project: Project }) {
       />
 
       <div className="order-2 max-w-[10rem] sm:order-1 sm:max-w-none sm:pt-1">
-        <Thumbnail image={project.image} mark={project.mark} title={project.title} />
+        {project.gallery?.length ? (
+          <ProjectGallery title={project.title} image={project.image} mark={project.mark} gallery={project.gallery} />
+        ) : (
+          <Thumbnail image={project.image} mark={project.mark} title={project.title} />
+        )}
       </div>
 
       <div className="order-1 sm:order-2">
